@@ -1,0 +1,92 @@
+import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+
+
+
+function NavigationBar() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+  try {
+    await logout();
+    navigate("/");
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div className="container">
+
+        <Link className="navbar-brand" to="/">
+          MERN Auth
+        </Link>
+
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          className="collapse navbar-collapse"
+          id="navbarNav"
+        >
+          <ul className="navbar-nav ms-auto">
+
+            {!user ? (
+              <>
+                <li className="nav-item">
+                  <Link
+                    className="nav-link"
+                    to="/login"
+                  >
+                    Login
+                  </Link>
+                </li>
+
+                <li className="nav-item">
+                  <Link
+                    className="nav-link"
+                    to="/register"
+                  >
+                    Register
+                  </Link>
+                </li>
+              </>
+            ) : (
+              <>
+                <li className="nav-item">
+                  <Link
+                    className="nav-link"
+                    to="/profile"
+                  >
+                    {user.name}
+                  </Link>
+                </li>
+
+                <li className="nav-item">
+                  <button
+                    className="btn btn-danger btn-sm ms-3"
+                    onClick={handleLogout}
+                  >
+                    Logout
+                  </button>
+                </li>
+              </>
+            )}
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export default NavigationBar;
